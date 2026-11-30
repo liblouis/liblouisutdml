@@ -138,6 +138,7 @@ AC_CONFIG_FILES([Makefile
 	tests/printPageNumberRange_01.test/Makefile
 	tests/printPageNumberRange_02.test/Makefile
 	tests/printPageNumberRange_03.test/Makefile
+	tests/righthandpage_action.test/Makefile
 	tests/endNotes.test/Makefile
 	tests/mathml_nemeth/Makefile
 	tests/mathml_nemeth/general_001.test/Makefile

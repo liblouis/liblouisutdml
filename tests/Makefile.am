@@ -17,6 +17,7 @@ SUBDIRS =					\
 	printPageNumberRange_01.test		\
 	printPageNumberRange_02.test		\
 	printPageNumberRange_03.test		\
+	righthandpage_action.test		\
 	test_mathml_woluwe
 
 AM_CPPFLAGS =					\
@@ -311,6 +312,7 @@ dist_suite_TESTS =				\
 	printPageNumberRange_01.test		\
 	printPageNumberRange_02.test		\
 	printPageNumberRange_03.test		\
+	righthandpage_action.test		\
 	test_mathml_woluwe/test_001.test	\
 	test_mathml_woluwe/test_002.test	\
 	test_mathml_woluwe/test_003.test	\

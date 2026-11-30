@@ -4009,8 +4009,11 @@ int
 do_righthandpage ()
 {
   do_newpage ();
+  /* After do_newpage the current page is empty, and fillPage does nothing
+     on an empty page. So add a blank page with makeBlankPage, as for
+     styles with rightHandPage. */
   if (ud->braille_pages && ud->interpoint && !(ud->braille_page_number & 1))
-    fillPage ();
+    makeBlankPage ();
   return 1;
 }
 
