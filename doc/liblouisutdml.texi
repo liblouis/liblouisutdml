@@ -665,6 +665,10 @@ table of the braille table in use. The default, @samp{0}, means that
 computer braille is broken at the ends of lines like other text. This
 setting does not affect the @code{computerCoded} format, which uses its
 own continuation sign.
+The setting only applies to styles with the @code{leftJustified} format,
+which is the default. In other formats, such as @code{centered},
+@code{rightJustified}, @code{contents} and the list formats, computer
+braille is broken at the ends of lines like other text.
 
 @setting{outputEncoding, ascii8}
 This specifies that the output is to be in the form of 8-bit ASCII

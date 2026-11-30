@@ -334,7 +334,14 @@ make_contents (void)
       /* The body was numbered from beginningPageNumber (or 1 without a
          contents header); see initialize_contents. In interpoint braille
          its first page must be on the matching side of the paper, so an
-         odd page number does not end up on a left-hand page. */
+         odd page number does not end up on a left-hand page.
+         ud->braille_page_number counts the pages of the front matter
+         (title pages and contents). With a contents header they are
+         numbered from 1, also when beginningPageNumber is even (see the
+         start of the transcription in transcriber.c). So the number is
+         also the position of the page in the output, and
+         do_newpage_on_side_of can use its parity to tell which side of
+         the paper the page is on. */
       do_newpage_on_side_of (ud->has_contentsheader ?
 			     ud->beginning_braille_page_number : 1);
       ud->prelim_pages = ud->braille_page_number;
