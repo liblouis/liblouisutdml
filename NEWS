@@ -4,6 +4,43 @@ liblouisxml NEWS -- history of user-visible changes.
 This Liblouisutdml release adds support for liblouis 3.28. Thanks to
 Attila Hammer for providing a patch.
 
+** New features
+- New setting ~letterSign~ for the letter sign that is put before
+  braille page numbers that are letters, such as Roman numerals. An
+  empty value means no letter sign.
+- New semantic action ~contentsentry~ for text that only appears in
+  the table of contents, for example a line where each volume starts.
+  It has no effect in UTD output, which has no table of contents.
+- New setting ~compbrlHyphen~. When it is set, words of computer
+  braille (text marked with ~compbrl~, such as web addresses) are not
+  hyphenated. A word that is longer than a line is split at the end of
+  the line, which then ends with the given cells, for example dot 6.
+  It only applies to left-justified text.
+- The ~keepWithNext~ and ~dontSplit~ style settings now also work in
+  the table of contents.
+
+** Changes that can affect output
+- Inline text marked with the ~compbrl~ semantic action, for example
+  ~<code>~ in ~html.sem~ and ~dtbook.sem~, is now translated as
+  computer braille. Before, the emphasis value for computer braille did
+  not match liblouis, so such text was translated as ordinary text.
+  Output can change with tables that translate computer braille
+  differently.
+- Words that are longer than a line are now hyphenated with the
+  hyphenation dictionary, instead of being cut off at the end of the
+  line.
+- In interpoint braille, the first page of the body after the table of
+  contents is now always on the side of the paper that matches its
+  page number.
+
+** Bug fixes
+- ~configtweak~ settings are no longer printed as text.
+- file2brl no longer crashes when the first semantic-action file in
+  ~semanticFiles~ is given with a path.
+- The contents header no longer ends with a no-break space, and
+  centered and right-justified text on one line no longer keeps
+  no-break spaces.
+
 * Noteworthy changes in release 2.12.0 (2023-11-02)
 
 This Liblouisutdml release brings major improvements to Nemeth Math
