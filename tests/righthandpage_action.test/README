@@ -1,0 +1,3 @@
+Testing the righthandpage semantic action with interpoint: the text
+after it must start on a right-hand (odd) page, also when the page
+after the previous text would be a left-hand page.

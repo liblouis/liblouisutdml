@@ -1,0 +1,3 @@
+root      &xpath(/*)
+para      &xpath(//p)
+righthandpage &xpath(//rhp)
