@@ -3036,6 +3036,7 @@ doCenterRight ()
       int trailingBlanks = 0;
       int breakAt = 0;
       int insertHyphen;
+      int hyphenCells;
       availableCells = startLine ();
       if (styleSpec->status == startBody)
 	{
@@ -3132,9 +3133,13 @@ doCenterRight ()
       for (k = charactersWritten; k < (charactersWritten + cellsToWrite); k++)
 	if (translatedBuffer[k] == 0xa0)	/*unbreakable space */
 	  translatedBuffer[k] = 0x20;	/*space */
+      /* A hyphen inserted at the end of the line takes room too, so count
+         it when the line is right-justified or centered. */
+      hyphenCells = ((breakAt && insertHyphen) || wordTooLong) ?
+	strlen (ud->lit_hyphen) : 0;
       if (!wordTooLong)
 	{
-		k = availableCells - cellsToWrite;
+		k = availableCells - cellsToWrite - hyphenCells;
 		if (ud->style_format == centered)
 		{
 			availableCells = ud->cells_per_line - 2*pageNumberLength;
@@ -3142,13 +3147,13 @@ doCenterRight ()
 			availableCells -= trailingBlanks;
 			if(pageNumberLength > 0)
 			{
-				leadingBlanks += pageNumberLength + (availableCells-cellsToWrite)/2;
-				trailingBlanks += (availableCells-cellsToWrite)/2;
+				leadingBlanks += pageNumberLength + (availableCells-cellsToWrite-hyphenCells)/2;
+				trailingBlanks += (availableCells-cellsToWrite-hyphenCells)/2;
 			}
 			else
 			{
-				trailingBlanks += (availableCells-cellsToWrite)/2;
-				leadingBlanks += (availableCells-cellsToWrite)/2;
+				trailingBlanks += (availableCells-cellsToWrite-hyphenCells)/2;
+				leadingBlanks += (availableCells-cellsToWrite-hyphenCells)/2;
 			}
 			k=0;
 		}
