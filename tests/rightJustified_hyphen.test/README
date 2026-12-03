@@ -1,0 +1,2 @@
+Testing hyphenation of right-justified text: a line that ends with an
+inserted hyphen must not be longer than the line.
