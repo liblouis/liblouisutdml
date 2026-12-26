@@ -192,6 +192,13 @@ start_document ()
       logMessage (LOU_LOG_ERROR, "Cannot open main table %s", ud->main_braille_table);
       return 0;
     }
+  /* UTD writes the document directly and never calls make_contents ()
+     to copy the temporary body back to the output file. */
+  if (ud->format_for == utd && (ud->contents || ud->has_contentsheader))
+    {
+      logMessage (LOU_LOG_WARN, "Table of contents not supported for UTD output");
+      ud->contents = 0;
+    }
   if (ud->has_contentsheader)
     ud->braille_page_number = 1;
   else
@@ -5933,16 +5940,8 @@ utd_styleBody ()
     {
       cellsOnLine = 0;
       action = style->action;
-      if (action == contentsheader && ud->contents != 2)
-	{
-	  initialize_contents ();
-	  start_heading (action, translatedBuffer, translatedLength);
-	  finish_heading (action);
-	  ud->text_length = ud->translated_length = ud->sync_text_length = 0;
-	  ud->in_sync = ud->hyphenate;
-	  return 1;
-	}
-      if (action == contentsentry && ud->contents != 2)
+      if ((action == contentsheader || action == contentsentry)
+	  && ud->contents != 2)
 	{
 	  /* Text for the table of contents only. A table of contents is not
 	     made for UTD output, so just write nothing to the body. */
