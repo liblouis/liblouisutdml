@@ -619,6 +619,7 @@ XFAIL_TESTS +=					\
 	test_mathml_woluwe/test_114.test
 
 TESTS =						\
+	utd-contents.sh \
 	$(check_PROGRAMS)			\
 	$(dist_suite_TESTS)
 
@@ -626,7 +627,7 @@ TEST_LOG_COMPILER_SCRIPT = run_test.sh
 TEST_EXTENSIONS = .test
 TEST_LOG_COMPILER = $(top_srcdir)/tests/$(TEST_LOG_COMPILER_SCRIPT)
 
-EXTRA_DIST = README $(TEST_LOG_COMPILER_SCRIPT)
+EXTRA_DIST = README utd-contents.sh $(TEST_LOG_COMPILER_SCRIPT)
 
 TESTS_ENVIRONMENT =									\
 	LD_LIBRARY_PATH=$(abs_top_builddir)/liblouisutdml/.libs:$$LD_LIBRARY_PATH	\
